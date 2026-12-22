@@ -203,44 +203,51 @@
   }
 
   /* -----------------------------------------
-     CONTACT FORM — AJAX SUBMISSION
-     Posts form data via fetch, shows inline
-     success/error message, no page reload.
+     BOOKING FORM: SENT TO editmy.site
+     _t (page load time) and _page are required by
+     the form handler. Shows the page's own success
+     and error messages, no page reload.
      ----------------------------------------- */
-  var contactForm = document.querySelector('.form[method="POST"]');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
+  var tsField = document.querySelector('input[name="_t"]');
+  if (tsField) tsField.value = Date.now().toString();
+  var pageField = document.querySelector('input[name="_page"]');
+  if (pageField) pageField.value = window.location.pathname || '/';
+
+  var bookingForm = document.querySelector('.form[method="POST"]');
+  if (bookingForm) {
+    var box = bookingForm.parentNode;
+    var okMsg = box.querySelector('.form__success');
+    var errMsg = box.querySelector('.form__error');
+
+    // No bookings for days that have already gone
+    var dateField = bookingForm.querySelector('input[type="date"]');
+    if (dateField) {
+      var now = new Date();
+      dateField.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    bookingForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var submitBtn = contactForm.querySelector('[type="submit"]');
+      var submitBtn = bookingForm.querySelector('[type="submit"]');
       var originalText = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending\u2026';
+      errMsg.style.display = 'none';
 
-      var formData = new FormData(contactForm);
-
-      fetch(contactForm.action, {
+      fetch(bookingForm.action, {
         method: 'POST',
-        body: formData
+        body: new FormData(bookingForm)
       })
         .then(function (response) {
-          if (!response.ok) throw new Error('Network response was not ok');
-          contactForm.innerHTML =
-            '<div class="form__success">' +
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>' +
-            '<h3>Message Sent</h3>' +
-            '<p>Thank you for getting in touch. I\'ll reply within 24 hours.</p>' +
-            '</div>';
+          if (!response.ok) throw new Error('Booking request was not accepted');
+          bookingForm.style.display = 'none';
+          okMsg.style.display = 'block';
+          okMsg.scrollIntoView({ block: 'center', behavior: 'smooth' });
         })
         .catch(function () {
           submitBtn.disabled = false;
           submitBtn.textContent = originalText;
-          // Show error if not already present
-          if (!contactForm.querySelector('.form__error')) {
-            var err = document.createElement('p');
-            err.className = 'form__error';
-            err.textContent = 'Something went wrong. Please try again or email me directly.';
-            submitBtn.parentNode.insertBefore(err, submitBtn);
-          }
+          errMsg.style.display = 'block';
         });
     });
   }

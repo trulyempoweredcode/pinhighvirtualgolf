@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/base.css?v=1">
   <link rel="stylesheet" href="css/components.css?v=1">
-  <link rel="stylesheet" href="css/theme.css?v=1">
+  <link rel="stylesheet" href="css/theme.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -455,8 +455,11 @@
         <p class="section-subtitle">Fill in the form below and we'll confirm your booking.</p>
       </div>
       <div class="container" style="max-width: 700px; margin-top: 2rem;">
-        <form class="form" action="/api/contact" method="POST">
-          <div class="form__row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <form class="form" action="https://editmy.site/api/form/24" method="POST">
+          <div style="display:none"><input type="text" name="_hp" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="_t" value="">
+          <input type="hidden" name="_page" value="">
+          <div class="form__row">
             <div class="form__group">
               <label for="name">Your Name *</label>
               <input type="text" id="name" name="name" required placeholder="John Smith">
@@ -470,7 +473,7 @@
             <label for="email">Email Address *</label>
             <input type="email" id="email" name="email" required placeholder="john@example.com">
           </div>
-          <div class="form__row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form__row">
             <div class="form__group">
               <label for="date">Preferred Date *</label>
               <input type="date" id="date" name="date" required>
@@ -597,7 +600,7 @@
     <button class="bento-lightbox__nav bento-lightbox__next" aria-label="Next image">&#8250;</button>
   </div>
 
-  <script src="js/main.js?v=1"></script>
+  <script src="js/main.js?v=2"></script>
   <script>
     /* === Auto-update copyright year === */
     (function() {
